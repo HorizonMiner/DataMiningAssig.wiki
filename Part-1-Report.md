@@ -9,4 +9,8 @@
 
 ## Possible Insights Mined from This Dataset
 
-1. 
+1. Predict "greatness" of the movie based on its genre, director, actors and language.
+2. Predict IMDB score based on the budget and director.
+3. Predict a director's next movie genre.
+4. Predict IMDB score based on director, actors and movie likes on facebook.
+5. Predict gross income based on IMDB score, budget and number of likes.
