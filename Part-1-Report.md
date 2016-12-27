@@ -1,4 +1,4 @@
-# Describe Data
+## Describe Data
 
 1. This dataset is leeched from 5000+ movies on IMDB to obtain the insight of how great a movie without relying on human critics and human instinct or whether its based on the number of faces in movie poster.
 2. This dataset has 28 variables, which are color, director_name, num_critic_for_reviews, duration, director_facebook_likes, ctor_3_facebook_likes, actor_2_name, actor_1_facebook_likes, gross, genres, actor_1_name, movie_title, num_voted_users, cast_total_facebook_likes, actor_3_name, facenumber_in_poster, plot_keywords, movie_imdb_link, num_user_for_reviews, language, country, content_rating, budget, title_year, actor_2_facebook_likes, imdb_score, aspect_ratio and movie_facebook_likes.
@@ -7,6 +7,6 @@
 5. There are some observations of some variables with "Not Available" value.
 6. The genre and plot_keyword variables has composite values in it.
 
-# Possible Insights Mined from This Dataset
+## Possible Insights Mined from This Dataset
 
 1. 
