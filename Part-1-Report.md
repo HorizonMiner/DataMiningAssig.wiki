@@ -14,3 +14,17 @@
 3. Predict a director's next movie genre.
 4. Predict IMDB score based on director, actors and movie likes on facebook.
 5. Predict gross income based on IMDB score, budget and number of likes.
+
+## Pick a Relevant Data Mining Technique
+
+
+
+## Describe Data Quality Issues with Specific Reasons
+
+
+
+## Identify Columns with Problems or Structures with Problems
+
+
+
+## Preprocess Dataset
