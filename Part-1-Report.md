@@ -1,5 +1,5 @@
 # Setup
-To load dataset:
+1. To load dataset:
 
     ```r
 dataset <- read.csv("dataset/movie_metadata.csv")
