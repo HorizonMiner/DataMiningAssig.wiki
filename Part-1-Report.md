@@ -10,7 +10,8 @@
 ## B. Possible Insights
 1. Plot of facebook likes agaisnt year:
 ```r
-plot(x = dataset$title_year, y = dataset$movie_facebook_likes, xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", type = "l")
+plot(x = dataset$title_year, y = dataset$movie_facebook_likes, 
+xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", type = "l")
 ```
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
