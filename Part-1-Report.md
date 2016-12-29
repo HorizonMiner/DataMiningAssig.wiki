@@ -59,7 +59,6 @@ This plot shows that older movies clearly have less facebook likes and recent mo
 
 # D. Data Quality Issues
 
-## Data Quality Issues
 1. There are NAs in the dataset.
 Number of NAs:
 
