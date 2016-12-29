@@ -168,7 +168,7 @@ sum(duplicated(dataset))
     ```
 
 6. There are duplicate movie titles. However, it cannot be removed completely since there may be different directors with the same movie title or different number of user votes.
-Number of duplicate movie titles:
+⋅⋅1.Number of duplicate movie titles:
 
     ```r
 sum(duplicated(dataset$movie_title))
@@ -178,7 +178,7 @@ sum(duplicated(dataset$movie_title))
 ## 126
     ```
 
-Number of duplicate movie titles with director:
+⋅⋅2.Number of duplicate movie titles with director:
 
     ```r
 sum(duplicated(dataset[,c("movie_title", "director_name")]))
@@ -189,7 +189,7 @@ sum(duplicated(dataset[,c("movie_title", "director_name")]))
     ```
 
 This shows us that there are 2 movies with the same title but with different directors.
-Number of duplicate movie titles with number of voted users:
+⋅⋅3.Number of duplicate movie titles with number of voted users:
 
     ```r
 sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
