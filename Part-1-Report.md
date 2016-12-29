@@ -76,14 +76,14 @@ Number of empty cells:
 # Check whether the cell is empty
 isCellEmpty = function(cell)
 {
-    as.character(cell) == ""
+&nbsp;&nbsp;as.character(cell) == ""
 }
 
 # Calculate number of empty cells with no values
 numEmptyCellsInDataFrame = function(dataFrame)
 {
-    boolVec = as.vector(apply(dataFrame, 2, isCellEmpty))
-    unname(summary(boolVec)["TRUE"])
+&nbsp;&nbsp;boolVec = as.vector(apply(dataFrame, 2, isCellEmpty))
+&nbsp;&nbsp;unname(summary(boolVec)["TRUE"])
 }
 
 numEmptyCellsInDataFrame(dataset)
