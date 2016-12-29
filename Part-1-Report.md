@@ -9,21 +9,20 @@ dataset <- read.csv("dataset/movie_metadata.csv")
 1. This dataset is scraped from 5000+ movies on IMDB to obtain the insight of how great a movie without relying on human critics and human instinct or whether its based on the number of faces in movie poster.
 
 2. This dataset has 5043 observations and 28 variables.
-```r
+    ```
 dim(dataset)
-```
 
-```
+Output :
+
 ## 5043   28
-```
-
+    ```
 3. This dataset has 28 variables, which are `color`, `director_name`, `num_critic_for_reviews`, `duration`, `director_facebook_likes`, `actor_3_facebook_likes`, `actor_2_name`, `actor_1_facebook_likes`, `gross`, `genres`, `actor_1_name`, `movie_title`, `num_voted_users`, `cast_total_facebook_likes`, `actor_3_name`, `facenumber_in_poster`, `plot_keywords`, `movie_imdb_link`, `num_user_for_reviews`, `language`, `country`, `content_rating`, `budget`, `title_year`, `actor_2_facebook_likes`, `imdb_score`, `aspect_ratio` and `movie_facebook_likes`.
 
-```r
+    ```r
 names(dataset)
-```
+    ```
 
-```
+    ```
 ##  [1] "color"                     "director_name"            
 ##  [3] "num_critic_for_reviews"    "duration"                 
 ##  [5] "director_facebook_likes"   "actor_3_facebook_likes"   
@@ -38,15 +37,15 @@ names(dataset)
 ## [23] "budget"                    "title_year"               
 ## [25] "actor_2_facebook_likes"    "imdb_score"               
 ## [27] "aspect_ratio"              "movie_facebook_likes"
-```
+    ```
 
 # B. Possible Insights
 1. Plot of facebook likes agaisnt year:
 
-```r
+    ```r
 plot(x = dataset$title_year, y = dataset$movie_facebook_likes, 
 xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", type = "l")
-```
+    ```
 
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
@@ -62,18 +61,18 @@ This plot shows that older movies clearly have less facebook likes and recent mo
 1. There are NAs in the dataset.
 Number of NAs:
 
-```r
+    ```r
 sum(is.na(dataset))
-```
+    ```
 
-```
+    ```
 ## 2059
-```
+    ```
 
 2. There are empty values in observations.
 Number of empty cells:
 
-```r
+    ```r
 # Check whether the cell is empty
 isCellEmpty = function(cell)
 {
@@ -88,20 +87,20 @@ numEmptyCellsInDataFrame = function(dataFrame)
 }
 
 numEmptyCellsInDataFrame(dataset)
-```
+    ```
 
-```
+    ```
 ## 639
-```
+    ```
 
 3. All movie titles are delimited with a non-ascii character.
 Movie title for the first ten rows in this dataset:
 
-```r
+    ```r
 dataset$movie_title[1:10]
-```
+    ```
 
-```
+    ```
 ##  [1] AvatarÂ                                                 
 ##  [2] Pirates of the Caribbean: At World's EndÂ               
 ##  [3] SpectreÂ                                                
@@ -112,21 +111,21 @@ dataset$movie_title[1:10]
 ##  [8] TangledÂ                                                
 ##  [9] Avengers: Age of UltronÂ                                
 ## [10] Harry Potter and the Half-Blood PrinceÂ
-```
+    ```
 4. There are composite words in keyword and genre.
 Genres and plot keywords for the first four rows in this dataset:
 
-```r
+    ```r
 dataset[1:4, c("genres", "plot_keywords")]
-```
+    ```
 
-```
+    ```
 ##                            genres                                                    plot_keywords
 ## 1 Action|Adventure|Fantasy|Sci-Fi                           avatar|future|marine|native|paraplegic
 ## 2        Action|Adventure|Fantasy     goddess|marriage ceremony|marriage proposal|pirate|singapore
 ## 3       Action|Adventure|Thriller                              bomb|espionage|sequel|spy|terrorist
 ## 4                 Action|Thriller deception|imprisonment|lawlessness|police officer|terrorist plot 
-```
+    ```
 
 # E. Data Pre-processing
 
