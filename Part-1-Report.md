@@ -8,14 +8,6 @@
 6. The genre and plot_keyword variables has composite values in it.
 
 ## B. Possible Insights
-
-1. Predict "greatness" of the movie based on its genre, director, actors and language.
-2. Predict IMDB score based on the budget and director.
-3. Predict a director's next movie genre.
-4. Predict IMDB score based on director, actors and movie likes on facebook.
-5. Predict gross income based on IMDB score, budget and number of likes.
-
-## B. Possible Insights
 1. Plot of facebook likes agaisnt year:
 ```r
 plot(x = dataset$title_year, y = dataset$movie_facebook_likes, xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", type = "l")
