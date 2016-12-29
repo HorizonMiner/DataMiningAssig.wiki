@@ -1,13 +1,12 @@
 # Setup
 To load dataset:
-```r
+    ```r
 dataset <- read.csv("dataset/movie_metadata.csv")
-```
+    ```
 
 # A. Description of Dataset
 
 1. This dataset is scraped from 5000+ movies on IMDB to obtain the insight of how great a movie without relying on human critics and human instinct or whether its based on the number of faces in movie poster.
-
 
 2. This dataset has 5043 observations and 28 variables.
     ```
@@ -17,7 +16,6 @@ dim(dataset)
     ```
 ## 5043   28
     ```
-
 
 3. This dataset has 28 variables, which are `color`, `director_name`, `num_critic_for_reviews`, `duration`, `director_facebook_likes`, `actor_3_facebook_likes`, `actor_2_name`, `actor_1_facebook_likes`, `gross`, `genres`, `actor_1_name`, `movie_title`, `num_voted_users`, `cast_total_facebook_likes`, `actor_3_name`, `facenumber_in_poster`, `plot_keywords`, `movie_imdb_link`, `num_user_for_reviews`, `language`, `country`, `content_rating`, `budget`, `title_year`, `actor_2_facebook_likes`, `imdb_score`, `aspect_ratio` and `movie_facebook_likes`.
 
@@ -52,7 +50,7 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
-This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
+ This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
 
 2. Mean of standard deviation of IMDB score with respect to director: 
 
