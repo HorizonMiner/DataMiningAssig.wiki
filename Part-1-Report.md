@@ -49,6 +49,7 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
 This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
+
 2. Mean of standard deviation of IMDB score with respect to director: 
     ```r
 # Step 1: Create empty data frame with two columns
