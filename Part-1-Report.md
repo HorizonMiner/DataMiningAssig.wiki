@@ -51,7 +51,7 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
-  This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
+This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
 
 2. Mean of standard deviation of IMDB score with respect to director: 
 
@@ -155,6 +155,63 @@ dataset[1:4, c("genres", "plot_keywords")]
 ## 3       Action|Adventure|Thriller                              bomb|espionage|sequel|spy|terrorist
 ## 4                 Action|Thriller deception|imprisonment|lawlessness|police officer|terrorist plot 
     ```
+
+5. There are duplicates in the dataset.
+Number of duplicates:
+
+    ```r
+sum(duplicated(dataset))
+    ```
+
+    ```
+## 45
+    ```
+
+6. There are duplicate movie titles. However, it cannot be removed completely since there may be different directors with the same movie title or different number of user votes.
+Number of duplicate movie titles:
+
+    ```r
+sum(duplicated(dataset$movie_title))
+    ```
+
+    ```
+## 126
+    ```
+
+Number of duplicate movie titles with director:
+
+    ```r
+sum(duplicated(dataset[,c("movie_title", "director_name")]))
+    ```
+
+    ```
+## 124
+    ```
+
+This shows us that there are 2 movies with the same title but with different directors.
+Number of duplicate movie titles with number of voted users:
+
+    ```r
+sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
+    ```
+
+    ```
+## 47
+    ```
+
+This shows us there are 79 movies with the same title but with different number of votes.
+
+7. Column order in dataset is random. Sixth variable to eighth variable:
+
+    ```r
+names(dataset)[6:8]
+    ```
+
+    ```
+## [1] "actor_3_facebook_likes" "actor_2_name" "actor_1_facebook_likes"
+    ```
+
+This shows that column order is random.
 
 # E. Data Pre-processing
 
