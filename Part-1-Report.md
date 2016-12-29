@@ -11,9 +11,8 @@ dataset <- read.csv("dataset/movie_metadata.csv")
 2. This dataset has 5043 observations and 28 variables.
     ```
 dim(dataset)
-
-Output :
-
+    ```
+    ```
 ## 5043   28
     ```
 3. This dataset has 28 variables, which are `color`, `director_name`, `num_critic_for_reviews`, `duration`, `director_facebook_likes`, `actor_3_facebook_likes`, `actor_2_name`, `actor_1_facebook_likes`, `gross`, `genres`, `actor_1_name`, `movie_title`, `num_voted_users`, `cast_total_facebook_likes`, `actor_3_name`, `facenumber_in_poster`, `plot_keywords`, `movie_imdb_link`, `num_user_for_reviews`, `language`, `country`, `content_rating`, `budget`, `title_year`, `actor_2_facebook_likes`, `imdb_score`, `aspect_ratio` and `movie_facebook_likes`.
@@ -50,7 +49,26 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 ![Facebook Likes Against Year](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/FbLikesAgainstYear.png)
 
 This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
+2. Mean of standard deviation of IMDB score with respect to director: 
+    ```r
+# Step 1: Create empty data frame with two columns
+directorWithSD <- data.frame(director = character(), standard_deviation = numeric())
 
+# Step 2: Calculate standard deviation of IMDB score for each director
+for (director in unique(dataset$director_name)) {
+  standardDeviation <- sd(dataset$imdb_score[dataset$director_name == director])
+  
+  # Append to data frame
+  directorWithSD <- rbind(directorWithSD, data.frame(director = director, standard_deviation = standardDeviation))
+}
+
+# Step 3: Calculate mean of standard deviation column
+mean(directorWithSD$standard_deviation, na.rm = TRUE) 
+    ```
+    ```
+## 0.636415
+    ```
+This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
 # C. Relevant Data Mining Techniques
 1. In order to find movies with similar plot and genre, a clustering algorithm can be used, such as k-nearest neighbours and k-means. Clustering is suitable for finding similar plot, since our data set contains a plot_keywords feature, which provides keywords related to the story of the movie. Similar words are best represented with a clustering algorithm. This can be used in a recommendation system.
 2. For predicting whether a given movie is of a certain category or not, a classification algorithm can be used, such as decision tree.
