@@ -77,7 +77,7 @@ mean(directorWithSD$standard_deviation, na.rm = TRUE)
 
 This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
 
-3. Third insight:
+3. Third Insight.
     ```r
 library(reshape) # melt
 library(Hmisc) # impute
@@ -258,7 +258,7 @@ ggplot(meanGrossForGenre, aes(x = genre_count)) +
 
    * We may use this to (1) predict the next movie genre by the director, (2) predict the gross of the next movie by the director and (3) predict the popularity of the next movie by the director based on gross
 
-4. Fourth Insight
+4. Fourth Insight.
 
    *  Step 1： Create data frame with columns: actor 1's name, mean IMDB score and number of rating for actor 1
 
@@ -298,7 +298,7 @@ ggplot(topNumOfRating, aes(x = reorder(topNumOfRating$actor_1, -topNumOfRating$m
 
    *  Based on the plot we can (1) predict the rating for the next movie by the actor 1 and (2) studio or director can employ actor with good performance based on their rating to make better profit for their own.
 
-5. Fifth insight
+5. Fifth Insight.
 
    *  Step 1： Create data frame with columns: directors' name, mean imdb score and number of rating for the director
 
@@ -599,3 +599,6 @@ dataset <- dataset[, c(12,28,2,5,22,10,17,24,3,13,19,26,20,21,23,9,27,1,4,11,8,7
     ```r
 write.csv(dataset, file="rearrangedDf.csv")
     ```
+
+# Reference
+[IMDB 5000 Movie Dataset](https://www.kaggle.com/deepmatrix/imdb-5000-movie-dataset)
