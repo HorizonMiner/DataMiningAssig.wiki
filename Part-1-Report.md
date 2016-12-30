@@ -87,7 +87,7 @@ This shows that directors are consistent since their standard deviation of IMDB 
 # D. Data Quality Issues
 
 1. There are NAs in the dataset.
-Number of NAs:
+    * Number of NAs:
 
     ```r
 sum(is.na(dataset))
