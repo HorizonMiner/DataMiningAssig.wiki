@@ -15,7 +15,7 @@ dim(dataset)
     ```
 
     ```
-## 5043   28
+## [1] 5043   28
     ```
 
 3. This dataset has 28 variables, which are `color`, `director_name`, `num_critic_for_reviews`, `duration`, `director_facebook_likes`, `actor_3_facebook_likes`, `actor_2_name`, `actor_1_facebook_likes`, `gross`, `genres`, `actor_1_name`, `movie_title`, `num_voted_users`, `cast_total_facebook_likes`, `actor_3_name`, `facenumber_in_poster`, `plot_keywords`, `movie_imdb_link`, `num_user_for_reviews`, `language`, `country`, `content_rating`, `budget`, `title_year`, `actor_2_facebook_likes`, `imdb_score`, `aspect_ratio` and `movie_facebook_likes`.
@@ -72,7 +72,7 @@ mean(directorWithSD$standard_deviation, na.rm = TRUE)
     ```
 
     ```
-## 0.636415
+## [1] 0.636415
     ```
 
 This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
@@ -94,7 +94,7 @@ sum(is.na(dataset))
     ```
 
     ```
-## 2059
+## [1] 2059
     ```
 
 2. There are empty values in observations.
@@ -118,7 +118,7 @@ numEmptyCellsInDataFrame(dataset)
     ```
 
     ```
-## 639
+## [1] 639
     ```
 
 3. All movie titles are delimited with a non-ascii character.
@@ -164,7 +164,7 @@ sum(duplicated(dataset))
     ```
 
     ```
-## 45
+## [1] 45
     ```
 
 6. There are duplicate movie titles. However, it cannot be removed completely since there may be different directors with the same movie title or different number of user votes.
@@ -175,7 +175,7 @@ sum(duplicated(dataset))
 sum(duplicated(dataset$movie_title))
     ```
     ```
-## 126
+## [1] 126
     ```
 
     * Number of duplicate movie titles with director:
@@ -185,7 +185,7 @@ sum(duplicated(dataset[,c("movie_title", "director_name")]))
     ```
 
     ```
-## 124
+## [1] 124
     ```
 
     This shows us that there are 2 movies with the same title but with different directors.
@@ -196,7 +196,7 @@ sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
     ```
 
     ```
-## 47
+## [1] 47
     ```
 
     This shows us there are 79 movies with the same title but with different number of votes.
