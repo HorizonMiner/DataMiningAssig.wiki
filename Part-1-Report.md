@@ -258,7 +258,88 @@ ggplot(meanGrossForGenre, aes(x = genre_count)) +
 
    * We may use this to (1) predict the next movie genre by the director, (2) predict the gross of the next movie by the director and (3) predict the popularity of the next movie by the director based on gross
 
-# C. Relevant Data Mining Techniques
+4. Fourth Insight
+
+   *  Step 1： Create data frame with columns: actor 1's name, mean IMDB score and number of rating for actor 1
+
+    ```r
+actorRating <- data.frame(actor_1 = unique(dataset$actor_1_name), mean_score = 0, num_of_rating = 0, stringsAsFactors = F)
+    ```
+
+   *  Step 2： Assign mean IMDB score and number of rating to each unique actor 1 accordingly
+
+    ```r
+i <- 1
+for (name in actorRating$actor_1){
+  actorRating$mean_score[i] = mean(dataset$imdb_score[dataset$actor_1_name == name], na.rm=T)
+  actorRating$num_of_rating[i] = length(na.omit(dataset$imdb_score[dataset$actor_1_name == name]))
+  i <- i + 1
+}
+    ```
+
+   *  Step 3： Get actors wtih more than twenty movie participation
+
+    ```r
+topNumOfRating <- actorRating[actorRating$num_of_rating > 20, ]
+topNumOfRating <- topNumOfRating[order(topNumOfRating$mean_score, decreasing = T), ]
+    ```
+
+   *  Step 4: Plot a bar chart to show mean rating for the actor 1 against actor 1's name
+    
+    ```r
+library(ggplot2)
+ggplot(topNumOfRating, aes(x = reorder(topNumOfRating$actor_1, -topNumOfRating$mean_score), y = topNumOfRating$mean_score)) + 
+		geom_bar(stat = "identity", colour = rainbow(26)) + 
+		theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+		ggtitle("Top Rated Actors with Movie Participated > 20") +
+  		labs(x="Actor 1's Name",y="Mean Rating")
+    ```
+   ![Rating Against Actor 1](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/RatingAgainstActor1.png)
+
+   *  Based on the plot we can (1) predict the rating for the next movie by the actor 1 and (2) studio or director can employ actor with good performance based on their rating to make better profit for their own.
+
+5. Fifth insight
+
+   *  Step 1： Create data frame with columns: directors' name, mean imdb score and number of rating for the director
+
+    ```r
+directorRating <- data.frame(director = unique(dataset$director_name), mean_score = 0, num_of_rating = 0, stringsAsFactors = F)
+    ```
+
+   *  Step 2： Assign mean IMDB score and number of rating to each unique director accordingly
+	
+	```r
+i <- 1
+for (name in directorRating$director){
+  directorRating$mean_score[i] = mean(dataset$imdb_score[dataset$director_name == name], na.rm=T)
+  directorRating$num_of_rating[i] = length(na.omit(dataset$imdb_score[dataset$director_name == name]))
+  i <- i + 1
+}
+	```
+
+   *  Step 3： Get top 20 directors with most movie made
+
+	```r
+topNumOfDirRating <- directorRating[1:20, ]
+topNumOfDirRating <- topNumOfDirRating[order(topNumOfDirRating$mean_score, decreasing = T), ]
+	```
+
+   *  Step 4: Plot a bar chart of mean rating for the director against directors's name
+
+	```r
+library(ggplot2)
+ggplot(topNumOfDirRating, aes(x = reorder(topNumOfDirRating$director, -topNumOfDirRating$mean_score), y = topNumOfDirRating$mean_score)) + 
+		geom_bar(stat = "identity", colour = rainbow(20)) + 
+		theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+		ggtitle("Top 20 Most Movies Made Director") +
+  		labs(x="Directors' Name",y="Mean Rating")
+	```
+
+	![Rating Against Director](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/RatingAgainstDirector.png)
+
+   *  Based on the plot, we can predict the rating and quality of the next movie by the director. Also, audience can spend smartly on the movie based on the prediction since they will have more confident on the coming movie.
+
+   # C. Relevant Data Mining Techniques
 1. In order to find movies with similar plot and genre, a clustering algorithm can be used, such as k-nearest neighbours and k-means. Clustering is suitable for finding similar plot, since our data set contains a plot_keywords feature, which provides keywords related to the story of the movie. Similar words are best represented with a clustering algorithm. This can be used in a recommendation system.
 
 2. For predicting whether a given movie is of a certain category or not, a classification algorithm can be used, such as decision tree.
