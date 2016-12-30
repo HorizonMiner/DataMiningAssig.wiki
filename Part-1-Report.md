@@ -98,7 +98,7 @@ sum(is.na(dataset))
     ```
 
 2. There are empty values in observations.
-Number of empty cells:
+   * Number of empty cells:
 
     ```r
 # Check whether the cell is empty
@@ -122,7 +122,7 @@ numEmptyCellsInDataFrame(dataset)
     ```
 
 3. All movie titles are delimited with a non-ascii character.
-Movie title for the first ten rows in this dataset:
+    * Movie title for the first ten rows in this dataset:
 
     ```r
 dataset$movie_title[1:10]
@@ -142,7 +142,7 @@ dataset$movie_title[1:10]
     ```
 
 4. There are composite words in keyword and genre.
-Genres and plot keywords for the first four rows in this dataset:
+    * Genres and plot keywords for the first four rows in this dataset:
 
     ```r
 dataset[1:4, c("genres", "plot_keywords")]
@@ -157,7 +157,7 @@ dataset[1:4, c("genres", "plot_keywords")]
     ```
 
 5. There are duplicates in the dataset.
-Number of duplicates:
+    * Number of duplicates:
 
     ```r
 sum(duplicated(dataset))
@@ -201,7 +201,8 @@ sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
 
     This shows us there are 79 movies with the same title but with different number of votes.
 
-7. Column order in dataset is random. Sixth variable to eighth variable:
+7. Column order in dataset is random. 
+    * Sixth variable to eighth variable:
 
     ```
 names(dataset)[6:8]
