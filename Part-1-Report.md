@@ -215,5 +215,125 @@ names(dataset)[6:8]
 This shows that column order is random.
 
 # E. Data Pre-processing
+1. There are empty values in observations.
+    * Solution: Replace empty columns with NAs.
 
+    ```r
+dataset[dataset == ''] <- NA
+    ```
 
+2. All movie titles are delimited with a non-ascii character.
+    * Solution: Replace the non-ascii character with empty character.
+
+    ```r
+cleanTitle <- function(movie_name){
+  movie_name <- sub('Â', '', movie_name)
+}
+dataset$movie_title <- sapply(dataset$movie_title, FUN = cleanTitle)
+    ```
+
+3. There are duplicates in the dataset.
+    * Solution: Remove duplicated rows.
+
+    ```r
+dataset <- unique.data.frame(dataset)
+    ```
+
+4. There are duplicate movie titles.
+    * Solution: Remove duplicated movie titles with different directors.
+
+    ```r
+exclude <- duplicated(dataset[ ,c("movie_title", "director_name")], fromLast = F)
+dataset <- dataset[!exclude, ]
+    ```
+
+5. There are NAs in the dataset.
+    * Solution: We cannot simply remove the rows with NAs because other columns still contain important information. For duration column, we can apply imputation. Since duration is MCAR, we use median for the imputation.
+
+    ```r
+library(Hmisc)
+library(ggplot2)
+    ```
+
+    * Plot of duration (in minute) agaisnt gross (in million)
+
+    ```r
+ggplot(dataset, aes(x = dataset$gross/1000000, y = dataset$duration)) + 
+  geom_point(alpha = 1/10) +
+  labs(title = "Gross and Duration for Movies", y = "Duration (minute)", x = "Gross (million)") +
+  theme_bw() 
+    ```
+
+    ![Duration Agaisnt Gross](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/DurationAgainstGross.png)
+
+    This plot shows that gross has no effect on duration.
+
+    * Plot of duration (in minute) agaisnt budget (in million)
+
+    ```r
+ggplot(dataset, aes(x = dataset$duration, y = dataset$budget/1000000)) + 
+  geom_point(alpha = 1/10) +
+  labs(title = "Budget and Duration for Movies", y = "Duration (minute)", x = "Budget (million)") +
+  theme_bw() 
+    ```
+
+    ![Duration Agaisnt Budget](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/DurationAgainstBudget.png)
+
+    This plot shows that budget has no effect on duration.
+
+    * Since gross and budget have no effect on duration, we can apply median imputation to duration column.
+
+    ```r
+dataset$duration <- impute(dataset$duration, median)
+    ```
+
+    * Number of imputed observations:
+
+    ```r
+sum(is.imputed(dataset$duration))
+    ```
+
+    ```
+    [1] 15
+    ```
+
+6. There are composite words in keyword and genre.
+    * Solution: Melt genre
+    
+    ```r
+library(reshape)
+
+movies <- read.csv("dataset/movie_metadata.csv", stringsAsFactors = FALSE)
+    ```
+
+    * Split genre into a vector of genres
+
+    ```r
+movies$genres <- strsplit(movies$genres, "|", fixed = TRUE)
+    ```
+
+    * Melt genre
+    ```r
+directorWithGenres <- melt(movies$genres)
+colnames(directorWithGenres) <- c("genres", "director")
+    ```
+
+    * Assign director name to molten genre
+    ```r
+i <- 1
+for (x in directorWithGenres$director){
+  directorWithGenres$director[i] <- movies$director_name[x]
+  i <- i + 1
+}
+    ```
+
+7. Column order in dataset is random.
+    * Solution: Rearrange column order in dataset.
+    ```r
+dataset <- dataset[, c(12,28,2,5,22,10,17,24,3,13,19,26,20,21,23,9,27,1,4,11,8,7,25,15,6,14,16,18)]
+    ```
+
+    * Save the arranged dataset to a csv file.
+    ```r
+write.csv(dataset, file="rearrangedDf.csv")
+    ```
