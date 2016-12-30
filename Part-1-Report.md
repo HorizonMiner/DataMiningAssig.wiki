@@ -53,7 +53,8 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 
     This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
 
-2. Second Insight. Mean of standard deviation of IMDB score with respect to director: 
+2. Second Insight. 
+    Mean of standard deviation of IMDB score with respect to director: 
 
     ```
 # Step 1: Create empty data frame with two columns
@@ -75,10 +76,10 @@ mean(directorWithSD$standard_deviation, na.rm = TRUE)
 ## [1] 0.636415
     ```
 
-This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
+    This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
 
 3. Third Insight.
-    ```r
+    ```
 library(reshape) # melt
 library(Hmisc) # impute
 
@@ -87,9 +88,9 @@ movies <- read.csv("dataset/movie_metadata.csv", stringsAsFactors = FALSE)
 
    * Step 1: Get directors with gross and molten genres.
 
-First dataframe: `directorWithGenres`.
+    First dataframe: `directorWithGenres`.
 
-Its variables: `genres`, `director`, and `gross`.
+    Its variables: `genres`, `director`, and `gross`.
 
    * 1a: Split genre into a vector of genres
 
@@ -99,14 +100,14 @@ movies$genres <- strsplit(movies$genres, "|", fixed = T)
 
    * 1b: Melt genre
 
-    ```r
+    ```
 directorWithGenres <- melt(movies$genres)
 colnames(directorWithGenres) <- c("genres", "director")
     ```
 
    * 1c: Assign director name and gross to molten genre
 
-    ```r
+    ```
 directorWithGenres['gross'] <- as.numeric(0)
 i <- 1
 for (x in directorWithGenres$director){
@@ -125,9 +126,9 @@ directorWithGenres <- na.omit(directorWithGenres)
 
    * Step 2: Get top 20 directors with highest gross, their top genre (can be composite due to same highest frequency) and its frequency
 
-Second data frame: `topDirector`.
+    Second data frame: `topDirector`.
 
-Its variables: `director`, `total gross`, `top genre`, and `genre count`.
+    Its variables: `director`, `total gross`, `top genre`, and `genre count`.
 
    * 2a: Create a data frame with 4 columns: `director`, `total gross`, `top genre`, and `genre count`.
 
@@ -185,9 +186,9 @@ for (dir in topDirector$director){
 
    * Step 3: Get mean gross for top genre
 
-Third data frame: `meanGrossForGenre`.
+    Third data frame: `meanGrossForGenre`.
 
-Its variables: `genre`, `director`, `genre count` and `mean gross`.
+    Its variables: `genre`, `director`, `genre count` and `mean gross`.
 
    * 3a: Create a data frame with top 20 directors' genres
     
@@ -254,7 +255,7 @@ ggplot(meanGrossForGenre, aes(x = genre_count)) +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
     ```r
 
-![Top 20 Profitable Directors](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/Top20ProfitableDirector.png)
+    ![Top 20 Profitable Directors](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/Top20ProfitableDirector.png)
 
    * We may use this to (1) predict the next movie genre by the director, (2) predict the gross of the next movie by the director and (3) predict the popularity of the next movie by the director based on gross
 
