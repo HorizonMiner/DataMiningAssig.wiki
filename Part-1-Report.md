@@ -77,6 +77,187 @@ mean(directorWithSD$standard_deviation, na.rm = TRUE)
 
 This shows that directors are consistent since their standard deviation of IMDB score on average is not more than 1.
 
+3. Third insight:
+    ```r
+library(reshape) # melt
+library(Hmisc) # impute
+
+movies <- read.csv("dataset/movie_metadata.csv", stringsAsFactors = FALSE)
+    ```
+
+   * Step 1: Get directors with gross and molten genres.
+
+First dataframe: `directorWithGenres`.
+
+Its variables: `genres`, `director`, and `gross`.
+
+   * 1a: Split genre into a vector of genres
+
+    ```r
+movies$genres <- strsplit(movies$genres, "|", fixed = T)
+    ```
+
+   * 1b: Melt genre
+
+    ```r
+directorWithGenres <- melt(movies$genres)
+colnames(directorWithGenres) <- c("genres", "director")
+    ```
+
+   * 1c: Assign director name and gross to molten genre
+
+    ```r
+directorWithGenres['gross'] <- as.numeric(0)
+i <- 1
+for (x in directorWithGenres$director){
+  directorWithGenres$director[i] <- movies$director_name[x]
+  directorWithGenres$gross[i] <- movies$gross[x]
+  i <- i + 1
+}
+    ```
+
+
+   * 1d: Replace empty gross with 0 using imputation and remove rows with NAs
+    ```r
+directorWithGenres$gross <- impute(directorWithGenres$gross, 0)
+directorWithGenres <- na.omit(directorWithGenres)
+    ```
+
+   * Step 2: Get top 20 directors with highest gross, their top genre (can be composite due to same highest frequency) and its frequency
+
+Second data frame: `topDirector`.
+
+Its variables: `director`, `total gross`, `top genre`, and `genre count`.
+
+   * 2a: Create a data frame with 4 columns: `director`, `total gross`, `top genre`, and `genre count`.
+
+    ```r
+topDirector <- data.frame(director = unique(directorWithGenres$director), total_gross = 0, top_genre = "", genre_count = 0, stringsAsFactors = F)
+    ```
+
+   * 2b: Compute and assign total gross for each director
+
+    ```r
+i <- 1
+for (name in topDirector$director){
+  topDirector$total_gross[i] <- sum(directorWithGenres$gross[directorWithGenres$director == name])
+  i <- i + 1
+}
+    ```
+
+   * 2c: Get the top 20 directors with the highest total gross
+
+    ```r
+topDirector <- topDirector[order(-topDirector$total_gross),][1:20,]
+    ```
+
+   * 2d: For each top 20 directors, assign genre with highest frequency and its frequency
+
+    ```r
+i <- 1
+for (dir in topDirector$director){
+  # Get a top 20 director with his/her genres 
+  aDirectorWithGenres <- directorWithGenres[directorWithGenres$director == dir,]
+  
+  # Get genres with their frequency
+  genreWithCount <- data.frame(table(aDirectorWithGenres$genres))
+  
+  # Get the genre with highest frequency
+  maxGenreCount <- max(genreWithCount$Freq)
+  genreWithMaxCount <- as.character(genreWithCount$Var1[genreWithCount$Freq == maxGenreCount])
+  
+  # When there are multiple genres with the same highest frequency, 
+  # concatenate the genres
+  if (length(genreWithMaxCount) > 1){
+    concatGenre <- NULL
+    for (genre in genreWithMaxCount){
+      concatGenre <- paste(concatGenre, genre, sep = "|")
+    }
+    genreWithMaxCount <- substring(concatGenre, 2) # Remove | in first element
+  }
+  
+  # Assign genre with highest frequency and its frequency to the data frame
+  topDirector$top_genre[i] <- genreWithMaxCount 
+  topDirector$genre_count[i] <- maxGenreCount
+  i <- i + 1
+}
+    ```
+
+   * Step 3: Get mean gross for top genre
+
+Third data frame: `meanGrossForGenre`.
+
+Its variables: `genre`, `director`, `genre count` and `mean gross`.
+
+   * 3a: Create a data frame with top 20 directors' genres
+    
+    ```r
+meanGrossForGenre <- data.frame(genre = topDirector$top_genre,  stringsAsFactors = F)
+    ```
+
+   * 3b: Split genre into a vector of genres
+
+    ```r
+meanGrossForGenre$genre <- strsplit(meanGrossForGenre$genre, split = "|", fixed = T)
+    ```
+
+   * 3c: Melt genre
+
+    ```r
+meanGrossForGenre <- melt(meanGrossForGenre$genre)
+colnames(meanGrossForGenre) <- c("genre", "director")
+    ```
+
+   * 3d: Assign director and genre count
+
+    ```r
+meanGrossForGenre['genre_count'] <- as.numeric(0)
+i <- 1
+for (x in meanGrossForGenre$director){
+  meanGrossForGenre$director[i] <- topDirector$director[x]
+  meanGrossForGenre$genre_count[i] <- topDirector$genre_count[x]
+  i <- i + 1
+}
+    ```
+
+   * 3e: Compute and assign mean gross
+
+    ```r
+meanGrossForGenre['mean_gross'] <- as.numeric(0)
+for(i in 1:nrow(meanGrossForGenre)){
+  # Subset by director and then by genre
+  genreWithGross <- directorWithGenres[directorWithGenres$director == meanGrossForGenre$director[i],]  
+  genreWithGross <- genreWithGross[genreWithGross$genres == as.character(meanGrossForGenre$genre[i]), ]
+  
+  meanGrossForGenre$mean_gross[i] <- mean(genreWithGross$gross)
+}
+    ```
+
+   * Step 4: Plot number of genres agaisnt genre count for top 20 profitable directors
+
+   * 4a: Rearrange columns and round mean gross to zero decimal places.
+
+    ```r
+meanGrossForGenre <- meanGrossForGenre[,c(3,1,2,4)]
+meanGrossForGenre$mean_gross <- round(meanGrossForGenre$mean_gross, 0)
+    ```
+
+   * 4b: Plot of number of genres agaisnt genre count for top 20 profitable directors
+
+    ```r
+ggplot(meanGrossForGenre, aes(x = genre_count)) + 
+  facet_wrap(~director + mean_gross, labeller = label_context) +
+  geom_bar(aes(fill = genre)) +
+  xlab("Counts of Movies' Genre") + 
+  ylab("Genre's Number by Director") +
+  ggtitle("Top 20 Profitable Director") +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+    ```r
+
+![Top 20 Profitable Directors](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part1/images/Top20ProfitableDirector.png)
+
+   * We may use this to (1) predict the next movie genre by the director, (2) predict the gross of the next movie by the director and (3) predict the popularity of the next movie by the director based on gross
+
 # C. Relevant Data Mining Techniques
 1. In order to find movies with similar plot and genre, a clustering algorithm can be used, such as k-nearest neighbours and k-means. Clustering is suitable for finding similar plot, since our data set contains a plot_keywords feature, which provides keywords related to the story of the movie. Similar words are best represented with a clustering algorithm. This can be used in a recommendation system.
 
