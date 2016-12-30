@@ -42,7 +42,7 @@ names(dataset)
     ```
 
 # B. Possible Insights
-1. Plot of facebook likes agaisnt year:
+1. First Insight. Plot of facebook likes agaisnt year:
 
     ```
 plot(x = dataset$title_year, y = dataset$movie_facebook_likes, 
@@ -53,7 +53,7 @@ xlab = "Year", ylab = "Facebook Likes", main = "Facebook Likes against Year", ty
 
     This plot shows that older movies clearly have less facebook likes and recent movies have the most facebook likes.
 
-2. Mean of standard deviation of IMDB score with respect to director: 
+2. Second Insight. Mean of standard deviation of IMDB score with respect to director: 
 
     ```
 # Step 1: Create empty data frame with two columns
@@ -339,7 +339,7 @@ ggplot(topNumOfDirRating, aes(x = reorder(topNumOfDirRating$director, -topNumOfD
 
    *  Based on the plot, we can predict the rating and quality of the next movie by the director. Also, audience can spend smartly on the movie based on the prediction since they will have more confident on the coming movie.
 
-   # C. Relevant Data Mining Techniques
+# C. Relevant Data Mining Techniques
 1. In order to find movies with similar plot and genre, a clustering algorithm can be used, such as k-nearest neighbours and k-means. Clustering is suitable for finding similar plot, since our data set contains a plot_keywords feature, which provides keywords related to the story of the movie. Similar words are best represented with a clustering algorithm. This can be used in a recommendation system.
 
 2. For predicting whether a given movie is of a certain category or not, a classification algorithm can be used, such as decision tree.
