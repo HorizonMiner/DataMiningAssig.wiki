@@ -168,17 +168,17 @@ sum(duplicated(dataset))
     ```
 
 6. There are duplicate movie titles. However, it cannot be removed completely since there may be different directors with the same movie title or different number of user votes.
-⋅⋅1.Number of duplicate movie titles:
 
-    ```r
+    * Number of duplicate movie titles:
+
+    ```
 sum(duplicated(dataset$movie_title))
     ```
-
     ```
 ## 126
     ```
 
-⋅⋅2.Number of duplicate movie titles with director:
+    * Number of duplicate movie titles with director:
 
     ```r
 sum(duplicated(dataset[,c("movie_title", "director_name")]))
@@ -188,10 +188,10 @@ sum(duplicated(dataset[,c("movie_title", "director_name")]))
 ## 124
     ```
 
-This shows us that there are 2 movies with the same title but with different directors.
-⋅⋅3.Number of duplicate movie titles with number of voted users:
+    This shows us that there are 2 movies with the same title but with different directors.
 
-    ```r
+    * Number of duplicate movie titles with number of voted users:
+    ```
 sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
     ```
 
@@ -199,11 +199,11 @@ sum(duplicated(dataset[,c("movie_title", "num_voted_users")])) # yields 47
 ## 47
     ```
 
-This shows us there are 79 movies with the same title but with different number of votes.
+    This shows us there are 79 movies with the same title but with different number of votes.
 
 7. Column order in dataset is random. Sixth variable to eighth variable:
 
-    ```r
+    ```
 names(dataset)[6:8]
     ```
 
