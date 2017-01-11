@@ -14,7 +14,7 @@ receiptSparse <- read.csv("1000-out1.csv", stringsAsFactors = F, header = F)
 ```
 Dimensions:
 ```r
-dim(dataset) 
+dim(receiptSparse) 
 ```
 Output:
 ```
@@ -29,7 +29,7 @@ receiptBinary <- read.csv("1000-out2.csv", stringsAsFactors = F, header = F)
 ```
 Dimensions: 
 ```r 
-dim(dataset) 
+dim(receiptBinary) 
 ``` 
 Output:
 ```
