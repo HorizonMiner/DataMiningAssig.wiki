@@ -4,22 +4,54 @@ Since the dataset is from a bakery, the domain of the dataset can be restaurant.
 # Dataset Description
 The bakery database consists of 5 tables. The table of interest is Receipt since association mining rule is mainly focused on what are the items purchased by customer. This dataset was obtain from a bakery which located at West Coast of the United States. The bakery chain has a menu of about 40 pastries and 10 coffee drinks. There are four canonical sets and the first one which contains 1000 receipts was chosen for association rule mining task. 
 
+## Datasets
+There is no header in the datasets.
 The chosen canonical set have three CSV files available for the task:
+### 1. 1000-out1.csv
+This dataset is represented in sparse vector form.
+```r
+receiptSparse <- read.csv("1000-out1.csv", stringsAsFactors = F, header = F)
+```
+Dimensions:
+```r
+dim(dataset) 
+```
+Output:
+```
+## [1] 1048    7
+```
+The first column of the set is receipts' index, followed by the items' index in the receipt. The number of columns is incorrectly identified as 7 instead of 9 because the columns is inconsistent. (Supposed to have only 1000 receipts)
 
-## 1. 1000-out1.csv
-
-## 2. 1000-out2.csv 
-The dimension of the set is examined by 
+### 2. 1000-out2.csv 
+This dataset is represented in binary vetor form.
+```r
+receiptBinary <- read.csv("1000-out2.csv", stringsAsFactors = F, header = F)
+```
+Dimensions: 
 ```r 
 dim(dataset) 
 ``` 
-which gives the output 
+Output:
 ```
 ## [1] 1000   51
 ```
-where the first column of the set is receipts' index, followed by 50 unique items available for selling in the bakery.
+The first column of the set is receipts' index, followed by 50 unique items available for selling in the bakery. The 0's and 1's indicating if an item was on a given receipt. There is no header in this dataset. 
 
-## 3. 1000i.csv
+### 3. 1000i.csv
+This dataset is the CSV version of Item Tables in the database.
+```r
+itemsTable <- read.csv("1000i.csv", stringsAsFactors = F, header = F)
+```
+Dimensions:
+```r
+dim(itemsTable)
+```
+Output:
+```
+## [1] 3538    3
+```
+The first column of this set is receipts' index followed by items' index and their quantity.
+## Pre-proccessing
 
 # Rule Mining Process
 
