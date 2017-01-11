@@ -52,7 +52,29 @@ Output:
 ```
 The first column of this set is receipts' index followed by items' index and their quantity.
 ## Pre-proccessing
-
+### 1. 1000-out1.csv
+Read the dataset with correct number of columns.
+```r
+receiptSparse <- read.csv("1000-out1.csv", stringsAsFactors = T, header = F, col.names = c("ReceiptNo.", "Item1", "Item2", "Item3", "Item4", "Item5", "Item6", "Item7", "Item8"))
+```
+Dimensions:
+```r
+dim(receiptSparse)
+```
+Output:
+```
+## [1] 1000    9
+```
+### 2. 1000-out1.csv
+Add headers to columns in dataset.
+```r
+colnames(receiptBinary) <- c("ReceiptIndex", "ChocolateCake", "LemonCake", "CasinoCake", "OperaCake", "StrawberryCake", "TruffleCake", "ChocolateEclair", "CoffeeEclair", "VanillaEclair", "NapoleonCake", "AlmondTart", "ApplePie", "AppleTart", "ApricotTart", "BerryTart", "BlackberryTart", "BlueberryTart", "ChocolateTart", "CherryTart", "LemonTart", "PecanTart", "GanacheCookie", "GongolaisCookie", "RaspberryCookie", "LemonCookie", "ChocolateMeringue", "VanillaMeringue", "MarzipanCookie", "TuileCookie", "WalnutCookie", "AlmondCroissant", "AppleCroissant", "ApricotCroissant", "CheeseCroissant", "ChocolateCroissant", "ApricotDanish", "AppleDanish", "AlmondTwist", "AlmondBearClaw", "BlueberryDanish", "LemonLemonade", "RaspberryLemonade", "OrangeJuie", "GreenTea", "BottledWater", "HotCoffee", "ChocolateCoffee", "VanillaFrappuccino", "CherrySoda", "SingleEspresso")
+```
+### 3. 1000i.csv
+Add headers to coumns in dataset.
+```r
+colnames(itemsTable) <- c("ReceiptIndex", "ItemIndex", "ItemQuantity")
+```
 # Rule Mining Process
 
 # Resulting Rules
