@@ -10,7 +10,7 @@ The chosen canonical set have three CSV files available for the task:
 ### 1. 1000-out1.csv
 This dataset is represented in sparse vector form.
 ```r
-receiptSparse <- read.csv("1000-out1.csv", stringsAsFactors = F, header = F)
+receiptSparse <- read.csv("Dataset/1000-out1.csv", stringsAsFactors = F, header = F)
 ```
 Dimensions:
 ```r
@@ -25,7 +25,7 @@ The first column of the set is receipts' index, followed by the items' index in 
 ### 2. 1000-out2.csv 
 This dataset is represented in binary vetor form.
 ```r
-receiptBinary <- read.csv("1000-out2.csv", stringsAsFactors = F, header = F)
+receiptBinary <- read.csv("Dataset/1000-out2.csv", stringsAsFactors = F, header = F)
 ```
 Dimensions: 
 ```r 
@@ -40,7 +40,7 @@ The first column of the set is receipts' index, followed by 50 unique items avai
 ### 3. 1000i.csv
 This dataset is the CSV version of Item Tables in the database.
 ```r
-itemsTable <- read.csv("1000i.csv", stringsAsFactors = F, header = F)
+itemsTable <- read.csv("Dataset/1000i.csv", stringsAsFactors = F, header = F)
 ```
 Dimensions:
 ```r
@@ -73,7 +73,7 @@ colnames(receiptBinary) <- c("ReceiptIndex", "ChocolateCake", "LemonCake", "Casi
 ### 3. 1000i.csv
 Add headers to coumns in dataset.
 ```r
-colnames(itemsTable) <- c("ReceiptIndex", "ItemIndex", "ItemQuantity")
+colnames(itemsTable) <- c("ReceiptIndex", "ItemQuantity", "ItemIndex")
 ```
 # Rule Mining Process
 
