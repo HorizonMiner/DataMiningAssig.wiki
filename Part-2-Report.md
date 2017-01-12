@@ -55,7 +55,7 @@ The first column of this set is receipts' index followed by items' index and the
 ### 1. 1000-out1.csv
 Read the dataset with correct number of columns.
 ```r
-receiptSparse <- read.csv("1000-out1.csv", stringsAsFactors = T, header = F, col.names = c("ReceiptNo.", "Item1", "Item2", "Item3", "Item4", "Item5", "Item6", "Item7", "Item8"))
+receiptSparse <- read.csv("Dataset/1000-out1.csv", stringsAsFactors = T, header = F, col.names = c("ReceiptNo.", "Item1", "Item2", "Item3", "Item4", "Item5", "Item6", "Item7", "Item8"))
 ```
 Dimensions:
 ```r
