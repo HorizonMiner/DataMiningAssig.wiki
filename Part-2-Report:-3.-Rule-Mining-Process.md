@@ -553,6 +553,27 @@ rules.sort = sort(rules.cat1, by="confidence")
 inspect(rules.sort)
 ```
 
+Parameter and Time required.
+```
+Parameter specification:
+ confidence minval smax arem  aval originalSupport maxtime support minlen maxlen target   ext
+       0.01    0.1    1 none FALSE            TRUE       5    0.01      2     10  rules FALSE
+
+Algorithmic control:
+ filter tree heap memopt load sort verbose
+    0.1 TRUE TRUE  FALSE TRUE    2    TRUE
+
+Absolute minimum support count: 10 
+
+set item appearances ...[15 item(s)] done [0.00s].
+set transactions ...[15 item(s), 1000 transaction(s)] done [0.00s].
+sorting and recoding items ... [15 item(s)] done [0.00s].
+creating transaction tree ... done [0.00s].
+checking subsets of size 1 2 3 4 5 done [0.00s].
+writing ... [103 rule(s)] done [0.00s].
+creating S4 object  ... done [0.00s].
+```
+
 Prune rules
 ```r
 subset.matrix <- is.subset(rules.sort, rules.sort)
