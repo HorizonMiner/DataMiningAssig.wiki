@@ -31,7 +31,7 @@ Sorted by lift:
 ```r
 quality(allRules) <- round(quality(allRules), digits=2)
 sortedAllRules <- sort(allRules,by="lift")
-inspect(rules.sorted)
+inspect(sortedAllRules)
 ```
 
 Remove redundant rules:
@@ -67,7 +67,7 @@ Sorted by lift:
 ```r
 quality(gongolaisRules) <- round(quality(gongolaisRules), digits=2)
 sortedGongolaisRules <- sort(gongolaisRules,by="lift")
-inspect(rules.sorted)
+inspect(sortedGongolaisRules)
 ```
 
 Remove redundant rules:
@@ -100,8 +100,8 @@ Parameter setting and time required:
 Sorted by lift:
 ```r
 quality(tulieRules) <- round(quality(tulieRules), digits=2)
-sortedTulieRules <- sort(allRules,by="lift")
-inspect(rules.sorted)
+sortedTulieRules <- sort(tulieRules,by="lift")
+inspect(sortedTulieRules)
 ```
 
 Remove redundant rules:
@@ -124,7 +124,7 @@ plot(rules.pruned, method="graph",interactive = TRUE)
 ```r
 hotCoffeeRulesTrans <- as(receiptBinary, "transactions")
 hotCoffeeRules <- apriori(hotCoffeeRulesTrans, parameter= list(minlen=2, target="rules", supp=0.001, conf=0.02), appearance = list(default="rhs",lhs=c("HotCoffee")))
-inspect(hotCoffee)
+inspect(hotCoffeeRules)
 ```
 
 Parameter setting and time required:
@@ -134,8 +134,8 @@ Parameter setting and time required:
 Sorted by lift:
 ```r
 quality(hotCoffeeRules) <- round(quality(hotCoffeeRules), digits=2)
-sortedHotCoffeeRules <- sort(allRules,by="lift")
-inspect(rules.sorted)
+sortedHotCoffeeRules <- sort(hotCoffeeRules,by="lift")
+inspect(sortedHotCoffeeRules)
 ```
 
 Remove redundant rules:
@@ -177,7 +177,7 @@ Sorted by lift:
 ```r
 quality(typeRules) <- round(quality(typeRules), digits=2)
 sortedTypeRules <- sort(typeRules,by="lift")
-inspect(rules.sorted)
+inspect(sortedTypeRules)
 ```
 
 Remove redundant rules:
@@ -211,8 +211,8 @@ Parameter setting and time required:
 Sorted by lift:
 ```r
 quality(tartRules) <- round(quality(tartRules), digits=2)
-sortedTartRules <- sort(allRules,by="lift")
-inspect(rules.sorted)
+sortedTartRules <- sort(tartRules,by="lift")
+inspect(sortedTartRules)
 ```
 
 Remove redundant rules:
