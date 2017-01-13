@@ -240,6 +240,22 @@ receiptBinary <- as.matrix(receiptBinary)
 ```
 
 # 3. Rule Mining Process
+There are three combinations in a single receipt:
+
+1. Receipt with only food
+
+2. Receipt with only drink
+
+3. Receipt with food and drink
+
+We use Apriori algorithm (inside `arules` package) for all the rules.
+
+Load library required for ARM:
+```r
+library(arules)
+library(arulesViz)
+```
+
 
 # 4. Resulting Rules
 
