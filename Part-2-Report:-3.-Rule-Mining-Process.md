@@ -155,6 +155,10 @@ hotCoffeeRules <- apriori(hotCoffeeRulesTrans, parameter= list(minlen=2, target=
 inspect(hotCoffee)
 ```
 
+Parameter setting and time required:
+
+![Hot Coffee Rules Param & Time](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.4/hotCoffeeRulesParam%26Time.png)
+
 Sorted by lift:
 ```r
 quality(hotCoffeeRules) <- round(quality(hotCoffeeRules), digits=2)
@@ -176,8 +180,15 @@ Visualise the rules:
 ```r
 plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
-plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+Scatter:
+
+![Hot Coffee Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.4/hotCoffeeRulesScatter.png)
+
+Graph:
+
+![Hot Coffee Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.4/hotCoffeeRulesGraph.png)
 
 ## 5. Association rules using type of food and drinks with minimum of 2 item sets
 ```r
@@ -193,6 +204,10 @@ typeRulesTrans <- as(receiptWithType, "transactions")
 typeRules <- apriori(typeRulesTrans, parameter= list(minlen=2, target="rules",supp=0.02, conf=0.75))
 inspect(typeRules)
 ```
+
+Parameter setting and time required:
+
+![Type Rules Param & Time](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.5/typeRulesParam%26Time.png)
 
 Sorted by lift:
 ```r
@@ -218,12 +233,28 @@ plot(rules.pruned, method="graph",interactive = TRUE)
 plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
 
+Scatter:
+
+![Type Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.5/typeRulesScatter.png)
+
+Graph:
+
+![Type Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.5/typeRulesGraph.png)
+
+Grouped:
+
+![Type Rules Grouped](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.5/typeRulesGrouped.png)
+
 ## 6. Association rules using the top item type sold (tart)
 ```r
 tartRulesTrans <- as(receiptBinary, "transactions")
 tartRules <- apriori(tartRulesTrans, parameter= list(minlen=2, target="rules",supp=0.02, conf=0.005), appearance = list(default = 'rhs', lhs = 'BlueberryTart'))
 inspect(tartRules)
 ```
+
+Parameter setting and time required:
+
+![Tart Rules Param & Time](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.6/tartRulesParam%26Time.png)
 
 Sorted by lift:
 ```r
@@ -246,8 +277,15 @@ Visualise the Rules:
 ```r
 plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
-plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+Scatter:
+
+![Tart Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.6/tartRulesScatter.png)
+
+Graph:
+
+![Tart Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.6/tartRulesGraph.png)
 
 ## 7. Association rules include only both food and drink
 Create an empty logical isFoodAndDrink column:
@@ -303,6 +341,10 @@ FDrules <- apriori(foodAndDrink_trans, parameter= list(minlen=1, target="rules",
 inspect(FDrules)
 ```
 
+Parameter setting and time required:
+
+![FD Rules Param & Time](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.7/FDrulesParam%26Time.png)
+
 Sorted by lift:
 ```r
 quality(FDrules) <- round(quality(FDrules), digits=2)
@@ -326,6 +368,18 @@ plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
 plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+Scatter:
+
+![FD Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.7/FDrulesScatter.png)
+
+Graph:
+
+![FD Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.7/FDrulesGraph.png)
+
+Grouped:
+
+![FD Rules Grouped](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.7/FDrulesGrouped.png)
 
 ## 8. Association rules with specialized category of food and drinks 
 
