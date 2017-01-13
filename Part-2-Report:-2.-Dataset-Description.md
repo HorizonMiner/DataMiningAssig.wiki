@@ -126,7 +126,9 @@ ggplot(top10food, aes(x = reorder(top10food$Food, -top10food$Occurrences), y = t
   labs(x="Food Name",y="Food Occurrences")
 ```
 
-### 2. Drink Occurrences
+![Top 10 Food Occurrences](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/Top10FoodOccurrence.png)
+
+### 2. Top Drink Occurrences
 Get drink occurrences and plot them:
 ```r
 drink <- colnames(receiptBinary[41:50])
@@ -139,6 +141,8 @@ ggplot(drinkOccurrences, aes(x = reorder(drinkOccurrences$Drink, -drinkOccurrenc
   ggtitle("Top Drink Occurrences") +
   labs(x="Drink Name",y="Drink Occurrences")
 ```
+
+![Drink Occurrences](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/DrinkOccurrence.png)
 
 ### 3. Top 10 Food Quantity
 Replace item index with item name:
@@ -168,7 +172,9 @@ ggplot(foodQuantity, aes(x = reorder(foodQuantity$Food, -foodQuantity$Quantity),
   labs(x="Food Name",y="Food Quantity")
 ```
 
-### 4. Drink Quantity
+![Top 10 Food Quantity](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/Top10FoodQuantitySold.png)
+
+### 4. Top Drink Quantity
 Get drink quantity and plot them:
 ```r
 drinkQuantity <- data.frame(Drink = drink, Quantity = 0)
@@ -182,6 +188,8 @@ ggplot(drinkQuantity, aes(x = reorder(drinkQuantity$Drink, -drinkQuantity$Quanti
   ggtitle("Top Drink Quantity") +
   labs(x="Drink Name",y="Drink Quantity")
 ```
+
+![Drink Quantity](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/DrinkQuantity.png)
 
 ### 5. Top 10 Item Type
 Add an item type column to goods.csv:
@@ -210,8 +218,10 @@ ggplot(top10Type, aes(x = reorder(top10Type$ItemType, -top10Type$ItemQuantity), 
   labs(x="Item Type",y="Quantity Sold")
 ```
 
-### 6. Top 10 Tart
-Get top 10 tart and plot them:
+![Top 10 Item Type](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/Top10ItemTypeSold.png)
+
+### 6. Top 10 Tart Type
+Get top 10 tart type and plot them:
 ```r
 item <- colnames(receiptBinary)
 item <- data.frame(ItemName = item, ItemQuantity = 0, ItemType = as.character(0), stringsAsFactors = F)
@@ -230,6 +240,8 @@ ggplot(top10Tart, aes(x = reorder(top10Tart$ItemName, -top10Tart$ItemQuantity), 
   ggtitle("Top 10 Tart Type") +
   labs(x="Tart Type",y="Quantity Sold")
 ```
+
+![Top 10 Tart Type](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/2/Top10TartSold.png)
 
 ## For Apriori to Work
 ```r
