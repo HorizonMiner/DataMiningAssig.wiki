@@ -124,6 +124,23 @@ sortedHotCoffeeRules <- sort(allRules,by="lift")
 inspect(rules.sorted)
 ```
 
+Remove redundant rules:
+```r
+subset.matrix <- is.subset(sortedHotCoffeeRules, sortedHotCoffeeRules)
+subset.matrix[lower.tri(subset.matrix, diag=T)] <- NA
+redundant <- colSums(subset.matrix, na.rm=T) >= 1
+which(redundant)
+rules.pruned <- sortedHotCoffeeRules[!redundant]
+inspect(rules.pruned)
+```
+
+Visualise the rules:
+```r
+plot(rules.pruned)
+plot(rules.pruned, method="graph",interactive = TRUE)
+plot(rules.pruned, method="grouped", interactive= TRUE)
+```
+
 ## 5. Association rules using type of food and drinks with minimum of 2 item sets
 ```r
 indexToType <- function(ItemIndex) {
