@@ -235,3 +235,21 @@ ggplot(top10Tart, aes(x = reorder(top10Tart$ItemName, -top10Tart$ItemQuantity), 
 ```r
 receiptBinary <- as.matrix(receiptBinary)
 ```
+
+## Decisions
+### Support
+The support chosen for each case of association rule mining was chosen by testing. It was found that certain values, mostly ranging from 0.02 to 0.03 yielded the most suitable number of rules. For instance, 86 is too many rules for a bakery to utilize in the creation of different packages. Instead, 19 might be a more viable number of packages (derived from the association rules). Incidentally, when the support is increased, a lesser number of rules is generated and this gives too few an association rule. Thus, the support is adjusted to cater to this.
+
+### The minimum length (minlen)
+The minimum length was set to 2 for all cases of association rule mining. This is because in order for an association to happen, there must be at least one antecedent and one consequence. Incidentally, is found that most rules have a size of two and bakeries usually bundle items in pairs (twos). Additionally, the confidence for rules of size 2 are higher, giving a better assurance. Therefore we find 2 to be the most suitable.
+
+### Confidence
+The confidence values chosen are quite varied. This is due to a the quantity and support of certain items. To elucidate further, the quantity of coffee and tarts are often comparably huge, making the support of the item significantly higher than other items such as cake. (Logically, there are more tarts because they are smaller, and can be ordered in larger amounts). In light of this, the confidence has to be adjusted to take this into account. If the quantity of an item is large, then the confidence has to be set lower since the other items will be "cut-off" from the rules because their occurrence is less. Another phenomenon, there are items sets that have a substantial occurrence (support), but a low confidence because the antecedent of the rule may have a high occurrence.
+
+### Attributes to Ignore
+As shown in pre-processing, we drop the receipts column because it isn't useful in association rule mining.
+Case in point, the quantity is not considered in the mining itself. The quantity is used to plot a graph to visualize highest sold items.
+
+It is dropped and not considered in the rule mining, since we do not consider it important in the determination of packages. To understand this, there is the analogy of buying cake and tarts from a bakery. If one were to buy a piece of cake (he/she may not buy the full cake which has a quantity of 1), also he/she will most probably not buy only 1 tart from the bakery. Instead, a jar of tarts is bought. What is important in this transaction, is that the customer bought the tarts together with the cake, and not so much the quantity bought.
+
+The price is also ignored, since the most important insight is to see which items are bought together. The price of the items bought together at this point is irrelevant, however in the future this feature can be explored. 
