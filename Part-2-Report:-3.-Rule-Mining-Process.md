@@ -23,6 +23,10 @@ allRules <- apriori(allRulesTrans, parameter= list(minlen=2, target="rules", sup
 inspect(allRules)
 ```
 
+Parameter setting and time required:
+
+![All Rules Param & Time](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.1/allRulesParam%26Time.png)
+
 Sorted by lift:
 ```r
 quality(allRules) <- round(quality(allRules), digits=2)
@@ -47,6 +51,18 @@ plot(rules.pruned, method="graph",interactive = TRUE)
 plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
 
+Scatter:
+
+![All Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.1/allRulesScatter.png)
+
+Graph:
+
+![All Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.1/allRulesGraph.png)
+
+Grouped:
+
+![All Rules Grouped](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.1/allRulesGrouped.png)
+
 ## 2. Association rules with top food occurence (GongolaisCookie)
 ```r
 gongolaisRulesTrans <- as(receiptBinary, "transactions")
@@ -54,6 +70,10 @@ gongolaisRulesTrans <- as(receiptBinary, "transactions")
 gongolaisRules <- apriori(gongolaisRulesTrans, parameter= list(minlen=2, target="rules", supp=0.005, conf=0.02), appearance = list(default="rhs",lhs=c("GongolaisCookie")))
 inspect(gongolaisRules)
 ```
+
+Parameter setting and time required:
+
+![Gongolais Rules Time & Param](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.2/gongolaisRulesParam%26Time.png)
 
 Sorted by lift:
 ```r
@@ -76,8 +96,15 @@ Visualise the Rules:
 ```r
 plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
-plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+Scatter:
+
+![Gongolais Rules Scatter] (https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.2/gongolaisRulesScatter.png)
+
+Graph:
+
+![Gongolais Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.2/gongolaisRulesGraph.png)
 
 ## 3. Association rules with top food quantity (TuileCookie)
 ```r
@@ -85,6 +112,10 @@ tulieRulesTrans <- as(receiptBinary, "transactions")
 tulieRules <- apriori(tulieRulesTrans, parameter= list(minlen=2, target="rules", supp=0.005, conf=0.02), appearance = list(default="rhs",lhs=c("TuileCookie")))
 inspect(tulieRules)
 ```
+
+Parameter setting and time required:
+
+![Tulie Rules Time & Param](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.3/tulieRulesParam%26Time.png)
 
 Sorted by lift:
 ```r
@@ -107,8 +138,15 @@ Visualise the Rules:
 ```r
 plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
-plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+Scatter:
+
+![Tuile Rules Scatter](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.3/tulieRulesScatter.png)
+
+Graph:
+
+![Tulie Rules Graph](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part2/Images/3.3/tulieRulesGraph.png)
 
 ## 4. Association rules with top drink occurrence/quantity (HotCoffee)
 ```r
