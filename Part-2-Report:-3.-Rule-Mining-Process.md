@@ -288,3 +288,265 @@ plot(rules.pruned)
 plot(rules.pruned, method="graph",interactive = TRUE)
 plot(rules.pruned, method="grouped", interactive= TRUE)
 ```
+
+## 8. Association rules with specialized category of food and drinks 
+
+Obtain food and drink names
+```r
+initFoodName = function()
+{
+  ItemNames = colnames(receiptBinary)[1:50]
+  ItemNames
+}
+```
+
+Obtain food or drink names based on ItemIndex
+```r
+getFoodNamesBasedOnIndex = function(index)
+{
+  ItemNames[index+1]
+}
+```
+
+Obtain food or drink names based on a vector of ItemIndex and return a vector
+```r
+foodNameInArray = function(vector)
+{
+  foodVec = c()
+  for(i in vector)
+  {
+    foodVec = append(foodVec, getFoodNamesBasedOnIndex(i))
+  }
+  foodVec
+}
+```
+
+Add food or drink name vector as a new column into itemsTable data frame
+```r
+addFoodNameColumnIntoItemsTable = function()
+{
+  itemsTable$FoodName = foodNameInArray(itemsTable$ItemIndex)
+  itemsTable
+}
+```
+
+Categorize items in a vector based on their food or drink name and return a vector
+```r
+categorize = function(vector)
+{
+  category = c()
+  for(c in vector)
+  {
+    if(isFood(c))
+    {
+      category = append(category, getFoodCategory(c))
+    }
+    else
+    {
+      category = append(category, getDrinkCategory(c))
+    }
+  }
+  category
+}
+```
+
+A wrappper function to add a new column of food category into itemsTable
+```r
+addFoodCategoryAsColumn = function()
+{
+  itemsTable$FoodCategory = categorize(addFoodCategoryAsColumn())
+  itemsTable
+}
+```
+
+Companion function for categorize(). Used to check whether the food or drink name is a drink.
+```r
+# use this in categorize
+isDrink = function(char)
+{
+  constDrinkCategory = c('Lemonade', 'Juice', 'Tea', 'Water', 'Coffee', 'Frappucino', 'Soda', 'Espresso')
+  bool = FALSE;
+  
+  for(i in constDrinkCategory)
+  {
+    if(length(grep(i, char)) != 0)
+    {
+      bool = TRUE
+      break
+    }
+  }
+  
+  bool 
+}
+```
+
+Companion function for categorize(). Used to check whether the food or drink name is a drink.
+```r
+# use this in categorize
+isFood = function(char)
+{
+  constFoodCategory = c('Cake', 'Eclair', 'Tart', 'Pie', 'Cookie', 'Meringue', 'Croissant', 'Twist', 'Danish', 'BearClaw')
+  bool = FALSE;
+  
+  for(i in constFoodCategory)
+  {
+    if(length(grep(i, char)) != 0)
+    {
+      bool = TRUE
+      break
+    }
+  }
+  
+  bool 
+}
+```
+
+Companion function of categorize(). Use the food name to get food category.
+```r
+# use this in categorize
+getFoodCategory = function(char)
+{
+  constFoodCategory = c('Cake', 'Eclair', 'Tart', 'Pie', 'Cookie', 'Meringue', 'Croissant', 'Danish', 'BearClaw', 'Twist')
+  food = '';
+  
+  for(i in constFoodCategory)
+  {
+    if(length(grep(i, char)) != 0)
+    {
+      food = i
+      break
+    }
+  }
+  
+  food
+}
+```
+
+Companion function for categorize(). Use drink name to determine drink category.
+```r
+# use this in categorize
+getDrinkCategory = function(char)
+{
+  constDrinkCategory = c('Lemonade', 'OrangeJuice', 'Tea', 'Water', 'Coffee', 'Frappuccino', 'Soda', 'Espresso')
+  drink = '';
+  
+  for(i in constDrinkCategory)
+  {
+    if(length(grep(i, char)) != 0)
+    {
+      drink = i
+      break
+    }
+  }
+  
+  if(drink == 'Frappuccino' || drink == 'Espresso')
+    drink = 'Coffee'
+  
+  drink
+}
+```
+
+Run the functions to add 2 new columns onto itemsTable : FoodName and FoodCategory.
+```r
+itemsTable = addFoodNameColumnIntoItemsTable()
+itemsTable = addFoodCategoryAsColumn()
+```
+
+Function to get vector of unique food categoryin the itemTable
+```r
+getUniqueFoodCategory = function()
+{
+  unique(itemsTable$FoodCategory)
+}
+```
+
+Create an empty data frame to hold receipt from 1 to 1000 against the categories of items whether that particular receipt has or not.
+```r
+createCategoryTable = function()
+{
+  categoryReceipt = data.frame(receiptId = seq(1:1000), stringsAsFactors = TRUE)
+  
+  categoryReceipt$Eclair = rep("No", 1000)
+  categoryReceipt$Tart = rep("No", 1000)
+  categoryReceipt$Coffee = rep("No", 1000)
+  categoryReceipt$Water = rep("No", 1000)
+  categoryReceipt$Cake = rep("No", 1000)
+  categoryReceipt$Danish = rep("No", 1000)
+  categoryReceipt$Cookie = rep("No", 1000)
+  categoryReceipt$Croissant = rep("No", 1000)
+  categoryReceipt$Soda = rep("No", 1000)
+  categoryReceipt$Lemonade = rep("No", 1000)
+  categoryReceipt$Tea = rep("No", 1000)
+  categoryReceipt$Meringue = rep("No", 1000)
+  categoryReceipt$Pie = rep("No", 1000)
+  categoryReceipt$Twist = rep("No", 1000)
+  categoryReceipt$BearClaw = rep("No", 1000)
+  categoryReceipt$OrangeJuice = rep("No", 1000)
+  
+  categoryReceipt
+}
+```
+
+This function match item receipt index and food cetegory frpm itemsTable to mark "Yes" on the new dataframe that that receipt of that index has purchased such category of items.
+```r
+assignPurchasedItems = function()
+{
+  for(i in 1:nrow(itemsTable))
+  {
+    row = itemsTable[i,]
+    categoryReceipt[row$ReceiptIndex, match(row$FoodCategory, uniqueCategory) + 1] = "Yes"
+  }
+  categoryReceipt
+}
+```
+
+Runs the functions.
+```r
+uniqueCategory = getUniqueFoodCategory()
+categoryReceipt = createCategoryTable()
+categoryReceipt = assignPurchasedItems()
+```
+
+Get the data frame without receipt index.
+```r
+categoryReceipt = categoryReceipt[, 2:17]
+```
+
+Convert all columns as factor.
+```r
+for(i in 1:ncol(categoryReceipt))
+{
+  categoryReceipt[, i] = as.factor(categoryReceipt[, i])
+}
+```
+
+Mine the data frame with assoc rule mining.
+```r
+rules.cat1 = apriori(categoryReceipt, control=list(verbose=F), parameter=list(minlen=2, supp=0.01, conf=0.01), appearance=list(lhs=c("Cake=Yes", "Tart=Yes", "Cookie=Yes", "Croissant=Yes", "Danish=Yes", "Coffee=Yes"), rhs=c("Eclair=Yes", "Water=Yes", "Soda=Yes", "Lemonade=Yes", "Meringue=Yes", "Pie=Yes", "Twist=Yes", "BearClaw=Yes", "OrangeJuice=Yes"), default="none"))
+
+rules.sort = sort(rules.cat1, by="confidence")
+
+inspect(rules.sort)
+```
+
+Prune rules
+```r
+subset.matrix <- is.subset(rules.sort, rules.sort)
+subset.matrix[lower.tri(subset.matrix, diag=T)] <- NA
+redundant <- colSums(subset.matrix, na.rm=T) >= 1
+which(redundant)
+rules.pruned <- rules.sort[!redundant]
+inspect(rules.pruned)
+```
+
+Plot visualizations
+```r
+library(arulesViz)
+plot(rules.pruned)
+plot(rules.pruned, method="graph",interactive = TRUE)
+plot(rules.pruned, method="grouped", interactive= TRUE)
+```
+
+Justification of using such support and confidence.
+* Support : Occurance of each item in 1000 receipts are very less and many receipts has not much items.
+* Confidence : Items are not frequently purchased with each other.
