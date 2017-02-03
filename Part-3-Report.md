@@ -8,6 +8,7 @@ library(rpart) # rpart, printcp, prune
 library(e1071) # naiveBayes
 library(nnet) # nnet
 library(caret) # confusionMatrix
+library(pROC) # multiclass.roc
 library(devtools) # source_url
 ```
 
@@ -51,6 +52,7 @@ ggplot(target, aes(x = Var1, y = Freq)) +
 ![Count of Each Target](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part3/Images/targetCount.png)
 
 # 2. Pre-processing
+We remove id column because it is not a feature. Since the `test.csv` provided does not have target column, so we are unable to verify classification results. Thus, we split the `train.csv` into training set and test set with a ratio of 70:30.
 ```r
 # Checking NAs
 apply(dataset, 2, function(x) sum(is.na(x))) # 0 for all columns
@@ -75,6 +77,13 @@ dim(test) # 18564    94
 ```
 
 # 3. Choice of Performance Measures
+We will use accuracy, true positive rate (TPR) / sensitivity, and true negative rate (TNR) / specificity.
+
+Accuracy can be used to identify the percentage of correct predictions.
+
+TPR can be used to identify how many observations are correctly predicted as *true* in a particular class (`target` column in our case). E.g. When the observations are labeled as `Class_1`, how many observations of the classification model are correctly labeled as `Class_1`.
+
+TNR can be used to identify how many observation are correctly predicted as *false* in a particular class (`target` column in our case). E.g. When the observations are *not* labeled as `Class_1`, how many observations of the classification model are correctly *not* labeled as `Class_1`.
 
 # 4. Performance of Classifiers
 ## 4.1 Decision Tree
@@ -248,6 +257,16 @@ Prediction Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class
    Class_9     135      15       8       1       5      74       7      48    1287
 ```
 
+```r
+ann.predict2 <- predict(ann.model, test[1:93], type="raw")
+multi.class <- multiclass.roc(test$target, ann.predict2[,1])
+auc(multi.class)
+```
+
+```
+Multi-class area under the curve: 0.8152
+```
+
 ## 4.4 Comparison
 ### 4.4.1 Accuracy
 Classifier | Accuracy |
@@ -264,3 +283,14 @@ Decision Tree without Pruning | 0.00000 | 0.9139 | 0.0000 | 0.00000 | 0.92537 | 
 Decision Tree with Pruning | 0.00000 | 0.9147 | 0.0000 | 0.00000 | 0.92537 | 0.8321 | 0.00000 | 0.8431 | 0.27700
 Naive Bayes | 0.317940 | 0.6680 | 0.25135 | 0.47100 | 0.95149 | 0.7439 | 0.47419 | 0.42563 | 0.71294
 ANN | 0.41208 | 0.7974 | 0.42643 | 0.37935 | 0.96020 | 0.9268 | 0.63745 | 0.9010 | 0.86318
+
+## 5. Suggestions as to why the classifiers behave differently
+Overall, accuracy is not so high as the training set is not large enough. 
+
+The features provided are not enough, e.g. a product may have only two features to be classified.
+
+ANN perform the best but it requires a lot of time to train. ANN has high tolerance to incomplete data, as in observations with less features. To improve ANN, more hidden layers should be added.
+
+Naive Bayes perform the worst because it assumes independence between the features. However, it is the fastest among the classifiers.
+
+Decision Tree performs significantly better than Naive Bayes, and worse then ANN. Pruning when cp = 0.010336 causes accuracy to drop, our guess is that overpruning has occurred. The advantage to this algorithm is that it is fast  compared to the neural nets and it's results and plot are easily interpreted. To improve, Random Forest can be used.
