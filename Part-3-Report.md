@@ -20,7 +20,7 @@ dataset <- read.csv(file = "dataset/train.csv", header = TRUE, stringsAsFactors 
 dim(dataset) # 61878    95
 
 # Content of train set:
-dataset[1:6,1:5, with =F]
+dataset[1:6,1:5]
 ```
 
 ## 1.3 Exploratory Plots
@@ -74,10 +74,12 @@ dim(train) # 43314    94
 dim(test) # 18564    94
 ```
 
-# 3. Classification Models Construction
-## 3.1 Decision Tree
+# 3. Choice of Performance Measures
 
-### 3.1.1 Decision Tree without Pruning
+# 4. Performance of Classifiers
+## 4.1 Decision Tree
+
+### 4.1.1 Decision Tree without Pruning
 ```r
 # Build model
 dt.model <- rpart(formula = target~., data = train, method = "class")
@@ -97,11 +99,40 @@ confusionMatrix(dt.predict, test$target)
 # Accuracy : 0.613 
 ```
 
-### 3.1.2 Decision Tree with Pruning
+Confusion Matrix:
+```
+          Reference
+Prediction Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9
+   Class_1       0       0       0       0       0       0       0       0       0
+   Class_2     131    4416    2169     767      16     228     467     237     389
+   Class_3       0       0       0       0       0       0       0       0       0
+   Class_4       0       0       0       0       0       0       0       0       0
+   Class_5       0      48      56      10     744       5      11       4       6
+   Class_6      31       8       4      23       0    3499      43     112      58
+   Class_7       0       0       0       0       0       0       0       0       0
+   Class_8     283     340     163      59      44     433     293    2171     489
+   Class_9     118      20       7       3       0      40      19      51     549
+```
+
+### 4.1.2 Decision Tree with Pruning
 ```r
 # Cost-complexity pruning
 printcp(x = dt.model)
+```
 
+CP table:
+
+```
+        CP nsplit rel error  xerror      xstd
+1 0.145547      0   1.00000 1.00000 0.0028530
+2 0.094304      1   0.85445 0.85445 0.0031346
+3 0.056551      2   0.76015 0.76015 0.0032244
+4 0.015223      4   0.64705 0.64751 0.0032465
+5 0.010336     10   0.53413 0.53191 0.0031745
+6 0.010000     11   0.52379 0.53191 0.0031745
+```
+
+```r
 # Get CP with lowest xerror
 opt <- which.min(dt.model$cptable[, 'xerror'])
 cp <- dt.model$cptable[opt, 'CP']
@@ -124,7 +155,22 @@ confusionMatrix(dt.pruned.predict, test$target)
 # Accuracy : 0.6059
 ```
 
-## 3.2 Naive Bayes
+Confusion Matrix:
+```
+          Reference
+Prediction Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9
+   Class_1       0       0       0       0       0       0       0       0       0
+   Class_2     152    4420    2170     768      16     232     471     241     525
+   Class_3       0       0       0       0       0       0       0       0       0
+   Class_4       0       0       0       0       0       0       0       0       0
+   Class_5       0      48      56      10     744       5      11       4       6
+   Class_6      31       8       4      23       0    3499      43     112      58
+   Class_7       0       0       0       0       0       0       0       0       0
+   Class_8     283     340     163      59      44     433     293    2171     489
+   Class_9      97      16       6       2       0      36      15      47     413
+```
+
+## 4.2 Naive Bayes
 ```r
 # Build model
 nb.model <- naiveBayes(formula = target~., data = train, type = "class")
@@ -137,23 +183,29 @@ confusionMatrix(nb.predict, test$target)
 # Accuracy : 0.5852
 ```
 
-## 3.3 Artificial Neural Networks (ANN)
+Confusion Matrix:
+```
+          Reference
+Prediction Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9
+   Class_1     179      17       5       0       1     143      37     447      59
+   Class_2      46    3228    1181     308      29      63      98     106      91
+   Class_3      22     467     603      36       4     113     111     121      28
+   Class_4      23     513     327     406       2     235      84      18      43
+   Class_5      50     484     159      83     765     161      46     186     123
+   Class_6      16       4       3       6       0    3128      31      89      33
+   Class_7      24      81      94      17       1     125     395     213      20
+   Class_8      18      15      13       1       0      60      16    1096      31
+   Class_9     185      23      14       5       2     177      15     299    1063
+```
+
+## 4.3 Artificial Neural Networks (ANN)
 ```r
 # Build model
 ann.model <- nnet(target~., train, size = 9, maxit = 2160)
-
-# Plot neural net
-source_url('https://gist.githubusercontent.com/fawda123/7471137/raw/466c1474d0a505ff044412703516c34f1a4684a5/nnet_plot_update.r')
-plot.nnet(ann.model)
-
-# Predict
-ann.predict <- predict(ann.model, test[1:93], type = "class")
-
-# Confusion Matrix
-confusionMatrix(ann.predict, test$target)
-# Accuracy : 0.7672
 ```
+
 The number of iteration is first set to 10000 and being tested until the result is converged (at iteration 2160).
+
 ```
 ...
 ...
@@ -167,3 +219,41 @@ iter2160 value 23954.884633
 final  value 23954.882802 
 converged
 ```
+
+```r
+# Plot neural net
+source_url('https://gist.githubusercontent.com/fawda123/7471137/raw/466c1474d0a505ff044412703516c34f1a4684a5/nnet_plot_update.r')
+plot.nnet(ann.model)
+
+# Predict
+ann.predict <- predict(ann.model, test[1:93], type = "class")
+
+# Confusion Matrix
+confusionMatrix(ann.predict, test$target)
+# Accuracy : 0.7672
+```
+
+Confusion Matrix:
+```
+          Reference
+Prediction Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9
+   Class_1     232       5       2       1       2      27      15      60      60
+   Class_2      17    3853    1262     355      21      42      81      23      22
+   Class_3       3     805    1023     144       1       6      89      21       3
+   Class_4       0      83      43     327       0      12      14       0       1
+   Class_5       3      15       2       6     772       0       7       4       0
+   Class_6      47      11       6      20       0    3897      51      66      50
+   Class_7      25      38      45       7       1      66     531      33       7
+   Class_8     101       7       8       1       2      81      38    2320      61
+   Class_9     135      15       8       1       5      74       7      48    1287
+```
+
+## 4.4 Comparison
+### 4.4.1 Accuracy
+Classifier | Accuracy |
+--- | --- | ---
+Decision Tree without Pruning | 0.613 |
+Decision Tree with Pruning | 0.6059 |
+Naive Bayes | 0.5852 |
+ANN | 0.7672 |
+
