@@ -129,15 +129,28 @@ confusionMatrix(nb.predict, test$target)
 # Build model
 ann.model <- nnet(target~., train, size = 9, maxit = 2160)
 
+# Plot neural net
+source_url('https://gist.githubusercontent.com/fawda123/7471137/raw/466c1474d0a505ff044412703516c34f1a4684a5/nnet_plot_update.r')
+plot.nnet(ann.model)
+
 # Predict
 ann.predict <- predict(ann.model, test[1:93], type = "class")
 
 # Confusion Matrix
 confusionMatrix(ann.predict, test$target)
 # Accuracy : 0.7672
-
-# Plot neural net
-source_url('https://gist.githubusercontent.com/fawda123/7471137/raw/466c1474d0a505ff044412703516c34f1a4684a5/nnet_plot_update.r')
-plot.nnet(ann.model)
 ```
-
+The number of iteration is first set to 10000 and being tested until the result is converged (at iteration 2160).
+```
+...
+...
+iter2100 value 23955.203447
+iter2110 value 23955.103075
+iter2120 value 23955.056588
+iter2130 value 23954.970567
+iter2140 value 23954.961361
+iter2150 value 23954.950169
+iter2160 value 23954.884633
+final  value 23954.882802 
+converged
+```
