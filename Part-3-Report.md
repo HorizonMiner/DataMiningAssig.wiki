@@ -257,3 +257,10 @@ Decision Tree with Pruning | 0.6059 |
 Naive Bayes | 0.5852 |
 ANN | 0.7672 |
 
+### 4.4.2 True Positive Rate (TPR) / Sensitivity
+Classifier \ Class | Class_1 | Class_2 | Class_3 | Class_4 | Class_5 | Class_6 | Class_7 | Class_8 | Class_9
+--- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+Decision Tree without Pruning | 0.00000 | 0.9139 | 0.0000 | 0.00000 | 0.92537 | 0.8321 | 0.00000 | 0.8431 | 0.36821
+Decision Tree with Pruning | 0.00000 | 0.9147 | 0.0000 | 0.00000 | 0.92537 | 0.8321 | 0.00000 | 0.8431 | 0.27700
+Naive Bayes | 0.317940 | 0.6680 | 0.25135 | 0.47100 | 0.95149 | 0.7439 | 0.47419 | 0.42563 | 0.71294
+ANN | 0.41208 | 0.7974 | 0.42643 | 0.37935 | 0.96020 | 0.9268 | 0.63745 | 0.9010 | 0.86318
