@@ -3,6 +3,7 @@ The dataset chosen is from Kaggle, provided by Otto Group. The dataset contains 
 
 ## 1.1 Loading Required Library
 ```r
+library(ggplot2) # ggplot
 library(rpart) # rpart, printcp, prune
 library(e1071) # naiveBayes
 library(nnet) # nnet
@@ -13,10 +14,10 @@ library(devtools) # source_url
 ## 1.2 Preparation Of Data
 ```r
 # Read dataset
-dataset <- read.csv(file = "train.csv", header = TRUE, stringsAsFactors = FALSE)
+dataset <- read.csv(file = "dataset/train.csv", header = TRUE, stringsAsFactors = FALSE)
 
 # Dimension of train set:
-dim(dataset)
+dim(dataset) # 61878    95
 
 # Content of train set:
 dataset[1:6,1:5, with =F]
@@ -26,7 +27,6 @@ dataset[1:6,1:5, with =F]
 ### 1.3.1 Importance of features
 ```r
 featureImpTrain <- data.frame(features = colnames(dataset)[1:93], count = colSums((dataset)[1:93]))
-library(ggplot2)
 ggplot(featureImpTrain, aes(x = reorder(features, count), y = count)) + 
   geom_bar(stat = "identity", fill='red', color="darkred") + 
   theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
@@ -34,6 +34,8 @@ ggplot(featureImpTrain, aes(x = reorder(features, count), y = count)) +
   labs(x = "Feature Counts", y = "Features") +
   coord_flip()
 ```
+
+![Importance of Features](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part3/Images/featureImportance.png)
 
 ### 1.3.2 Count of each target
 ```r
@@ -46,10 +48,12 @@ ggplot(target, aes(x = Var1, y = Freq)) +
   labs(x = "Target", y = "Counts")
 ```
 
+![Count of Each Target](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part3/Images/targetCount.png)
+
 # 2. Pre-processing
 ```r
 # Checking NAs
-apply(dataset, 2, function(x) sum(is.na(x)))
+apply(dataset, 2, function(x) sum(is.na(x))) # 0 for all columns
 
 # Drop id column
 dataset <- subset(x = dataset, select = -c(1))
@@ -64,10 +68,10 @@ train <- dataset[dataset.sub,]
 test <- dataset[-dataset.sub,]
 
 # Dimension Of data frame 'train':
-dim(train)
+dim(train) # 43314    94
 
 # Dimension of data frame 'test':
-dim(test)
+dim(test) # 18564    94
 ```
 
 # 3. Classification Models Construction
@@ -80,7 +84,11 @@ dt.model <- rpart(formula = target~., data = train, method = "class")
 
 # Visualise model
 plot(dt.model); text(dt.model)
+```
 
+![Tree Before Prune](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part3/Images/treeBeforePrune.png)
+
+```r
 # Predict without pruning
 dt.predict <- predict(dt.model, test[1:93], type = "class")
 
@@ -88,6 +96,7 @@ dt.predict <- predict(dt.model, test[1:93], type = "class")
 confusionMatrix(dt.predict, test$target)
 # Accuracy : 0.613 
 ```
+
 ### 3.1.2 Decision Tree with Pruning
 ```r
 # Cost-complexity pruning
@@ -102,7 +111,11 @@ dt.pruned.model <- prune(tree = dt.model, cp = cp)
 
 # Visualise pruned tree
 plot(dt.pruned.model); text(dt.pruned.model)
+```
 
+![Tree After Prune](https://github.com/HorizonMiner/DataMiningAssig/blob/master/Part3/Images/treeAfterPrune.png)
+
+```r
 # Predict with pruning
 dt.pruned.predict <- predict(dt.pruned.model, test[1:93], type = "class")
 
