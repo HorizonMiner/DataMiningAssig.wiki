@@ -1,7 +1,7 @@
-# Exploratory Data Analysis
+# 1. Exploratory Data Analysis
 The dataset chosen is from Kaggle, provided by Otto Group. The dataset contains 93 features which for more than 200, 000 products, separated into train and test set. Here, we only focus on the train set because the target of classification is provided for accuracy checking. The train set will be subset into training set and testing set with ratio 7:3.
 
-## Loading Required Library
+## 1.1 Loading Required Library
 ```r
 library(rpart) # rpart, printcp, prune
 library(e1071) # naiveBayes
@@ -10,7 +10,7 @@ library(caret) # confusionMatrix
 library(devtools) # source_url
 ```
 
-## Preparation Of Data
+## 1.2 Preparation Of Data
 ```r
 # Read dataset
 dataset <- read.csv(file = "train.csv", header = TRUE, stringsAsFactors = FALSE)
@@ -22,7 +22,31 @@ dim(dataset)
 dataset[1:6,1:5, with =F]
 ```
 
-## Pre-processing
+## 1.3 Exploratory Plots
+### 1.3.1 Importance of features
+```r
+featureImpTrain <- data.frame(features = colnames(dataset)[1:93], count = colSums((dataset)[1:93]))
+library(ggplot2)
+ggplot(featureImpTrain, aes(x = reorder(features, count), y = count)) + 
+  geom_bar(stat = "identity", fill='red', color="darkred") + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+  ggtitle("Importance of Features") +
+  labs(x = "Feature Counts", y = "Features") +
+  coord_flip()
+```
+
+### 1.3.2 Count of each target
+```r
+target <- table(dataset$target)
+target <- data.frame(target)
+ggplot(target, aes(x = Var1, y = Freq)) + 
+  geom_bar(stat = "identity", fill = rainbow(9)) + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
+  ggtitle("Targets Count") +
+  labs(x = "Target", y = "Counts")
+```
+
+# 2. Pre-processing
 ```r
 # Checking NAs
 apply(dataset, 2, function(x) sum(is.na(x)))
@@ -46,33 +70,10 @@ dim(train)
 dim(test)
 ```
 
-## Exploratory Plots
-### Importance of features
-```r
-featureImpTrain <- data.frame(features = colnames(dataset)[1:93], count = colSums((dataset)[1:93]))
-library(ggplot2)
-ggplot(featureImpTrain, aes(x = reorder(features, count), y = count)) + 
-  geom_bar(stat = "identity", fill='red', color="darkred") + 
-  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
-  ggtitle("Importance of Features") +
-  labs(x = "Feature Counts", y = "Features") +
-  coord_flip()
-```
+# 3. Classification Models Construction
+## 3.1 Decision Tree
 
-### Count of each target
-```r
-target <- table(dataset$target)
-target <- data.frame(target)
-ggplot(target, aes(x = Var1, y = Freq)) + 
-  geom_bar(stat = "identity", fill = rainbow(9)) + 
-  theme(axis.text.x = element_text(angle = 90, hjust = 1)) + 
-  ggtitle("Targets Count") +
-  labs(x = "Target", y = "Counts")
-```
-
-## Classification Models Construction
-### Decision Tree
-1. Decision Tree without Pruning
+### 3.1.1 Decision Tree without Pruning
 ```r
 # Build model
 dt.model <- rpart(formula = target~., data = train, method = "class")
@@ -87,8 +88,7 @@ dt.predict <- predict(dt.model, test[1:93], type = "class")
 confusionMatrix(dt.predict, test$target)
 # Accuracy : 0.613 
 ```
-
-2. Decision Tree with Pruning
+### 3.1.2 Decision Tree with Pruning
 ```r
 # Cost-complexity pruning
 printcp(x = dt.model)
@@ -111,7 +111,7 @@ confusionMatrix(dt.pruned.predict, test$target)
 # Accuracy : 0.6059
 ```
 
-### Naive Bayes
+## 3.2 Naive Bayes
 ```r
 # Build model
 nb.model <- naiveBayes(formula = target~., data = train, type = "class")
@@ -124,17 +124,17 @@ confusionMatrix(nb.predict, test$target)
 # Accuracy : 0.5852
 ```
 
-### Artificial Neural Networks (ANN)
+## 3.3 Artificial Neural Networks (ANN)
 ```r
 # Build model
-ann.model <- nnet(target~., train, size = 5)
+ann.model <- nnet(target~., train, size = 9, maxit = 2160)
 
 # Predict
 ann.predict <- predict(ann.model, test[1:93], type = "class")
 
 # Confusion Matrix
 confusionMatrix(ann.predict, test$target)
-# Accuracy : 0.7258134
+# Accuracy : 0.7672
 
 # Plot neural net
 source_url('https://gist.githubusercontent.com/fawda123/7471137/raw/466c1474d0a505ff044412703516c34f1a4684a5/nnet_plot_update.r')
